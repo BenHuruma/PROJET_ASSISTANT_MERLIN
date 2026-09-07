@@ -1,0 +1,12 @@
+export type View = "chat" | "missions" | "journal" | "observer" | "actions" | "memory" | "settings" | "developer" | "web" | "autonomy";
+export type MissionStatus = "awaiting_approval" | "running" | "paused" | "completed" | "cancelled";
+export type Mission = { id: string; title: string; status: MissionStatus; priority: string; risk_level: string; plan: string[]; created_at: string; updated_at: string };
+export type Log = { id: string; mission_id?: string | null; event_type: string; message: string; created_at: string };
+export type Message = { id: string; role: "merlin" | "user"; text: string; time: string; mission?: Mission };
+export type SystemSnapshot = { network: boolean; cores: number; memory: string; battery: string; lastUpdated: string; platform: string };
+export type ControlledAction = { id: string; name: string; description: string; risk: string; scope: string; nativeOnly: boolean };
+export type ActionResult = { queueId?: string; actionId: string; actionName: string; status: "pending" | "executed" | "failed"; detail: string; timestamp: string };
+export type Preference = { id: string; preference_key: string; preference_value: string; source: string; confidence: string; created_at: string; updated_at: string };
+export type WebSearch = { id: string; query: string; mode: string; status: string; allowed_domains: string[]; citations: Array<{ title: string; url: string }>; result_summary: string; created_at: string };
+export type SpeechRecognitionResultEventLike = { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> };
+export type SpeechRecognitionLike = { lang: string; interimResults: boolean; continuous: boolean; onresult: ((event: SpeechRecognitionResultEventLike) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void; abort: () => void };

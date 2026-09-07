@@ -1,0 +1,2 @@
+[functions.merlin-action-relay]
+verify_jwt = false
